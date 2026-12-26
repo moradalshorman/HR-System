@@ -50,7 +50,8 @@ public class EmployeesController(AppDbContext db) : ControllerBase
     {
         var employee = await db.Employees.FindAsync(id);
         if (employee is null) return NotFound();
-
+        if (await db.LeaveRequests.AnyAsync(l => l.EmployeeId == id))
+            return BadRequest("الموظف إله طلبات إجازة، ما بنقدر نحذفه");
         db.Employees.Remove(employee);
         await db.SaveChangesAsync();
         return NoContent();

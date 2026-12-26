@@ -1,17 +1,22 @@
 @host = http://localhost:5031
 
+### ========== الأقسام ==========
+
+### عرض الأقسام
 GET {{host}}/api/departments
 
-###
-
+### إضافة قسم
 POST {{host}}/api/departments
 Content-Type: application/json
 
-
 { "name": "IT" }
 
-###
+### ========== الموظفين ==========
 
+### عرض الموظفين
+GET {{host}}/api/employees
+
+### إضافة موظف
 POST {{host}}/api/employees
 Content-Type: application/json
 
@@ -23,10 +28,28 @@ Content-Type: application/json
   "departmentId": 1
 }
 
-###
-
-GET {{host}}/api/employees
-
-###
-
+### حذف موظف
 DELETE {{host}}/api/employees/2
+
+### ========== طلبات الإجازات ==========
+
+### 1) تقديم طلب
+POST {{host}}/api/leaverequests
+Content-Type: application/json
+
+{
+  "employeeId": 6,
+  "type": "Annual",
+  "startDate": "2027-01-10",
+  "endDate": "2027-01-12",
+  "reason": "Family trip"
+}
+
+### 2) عرض الطلبات
+GET {{host}}/api/leaverequests
+
+### 3) موافقة
+PUT {{host}}/api/leaverequests/1/approve
+
+### 4) رفض
+PUT {{host}}/api/leaverequests/1/reject
