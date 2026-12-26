@@ -1,0 +1,17 @@
+<section class="card">
+  <h2>{{ mode() === 'add' ? t().addDepartment : t().editDepartment }}</h2>
+
+  <form (ngSubmit)="submit()">
+    <div class="form-grid">
+      <label class="field">
+        <span>{{ t().departmentName }}</span>
+        <input name="name" [(ngModel)]="form().name">
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="submit">{{ mode() === 'add' ? t().add : t().save }}</button>
+      <button type="button" class="secondary" routerLink="/departments">{{ t().cancel }}</button>
+    </div>
+  </form>
+</section>

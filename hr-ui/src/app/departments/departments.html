@@ -1,0 +1,28 @@
+<section class="card">
+  <div class="card-header">
+    <h2>{{ t().departments }}</h2>
+    <button routerLink="/departments/add">{{ t().addDepartment }}</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>#</th>
+        <th>{{ t().departmentName }}</th>
+        <th></th>
+      </tr>
+      @for (d of departments(); track d.id) {
+        <tr>
+          <td>{{ $index + 1 }}</td>
+          <td>{{ d.name }}</td>
+          <td>
+            <button class="secondary" [routerLink]="['/departments', d.id, 'edit']">{{ t().edit }}</button>
+            <button class="danger" (click)="remove(d.id)">{{ t().delete }}</button>
+                  </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="3" class="empty">{{ t().noDepartments }}</td></tr>
+      }
+    </table>
+  </div>
+</section>

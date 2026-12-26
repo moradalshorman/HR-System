@@ -1,0 +1,25 @@
+<div [dir]="language.lang() === 'ar' ? 'rtl' : 'ltr'">
+  <header class="topbar">
+    <button class="secondary menu-btn" (click)="toggleMenu()"
+            [attr.aria-label]="t().menu" [attr.aria-expanded]="menuOpen()">☰</button>
+    <h1>{{ t().title }}</h1>
+    <button class="secondary lang-btn" (click)="language.toggle()">
+      {{ language.lang() === 'ar' ? 'EN' : 'AR' }}
+    </button>
+  </header>
+
+  <div class="layout">
+    @if (menuOpen()) {
+      <nav class="sidebar">
+        <a routerLink="/employees" routerLinkActive="active">{{ t().employees }}</a>
+        <a routerLink="/departments" routerLinkActive="active">{{ t().departments }}</a>
+      </nav>
+    }
+
+    <main class="page">
+      <router-outlet />
+    </main>
+  </div>
+
+  <app-dialog />
+</div>

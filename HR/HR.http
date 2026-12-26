@@ -1,0 +1,32 @@
+@host = http://localhost:5031
+
+GET {{host}}/api/departments
+
+###
+
+POST {{host}}/api/departments
+Content-Type: application/json
+
+
+{ "name": "IT" }
+
+###
+
+POST {{host}}/api/employees
+Content-Type: application/json
+
+{
+  "fullName": "Test Employee",
+  "email": "test@example.com",
+  "salary": 500,
+  "hireDate": "2026-01-15",
+  "departmentId": 1
+}
+
+###
+
+GET {{host}}/api/employees
+
+###
+
+DELETE {{host}}/api/employees/2
