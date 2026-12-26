@@ -31,7 +31,6 @@ export class Employees {
         this.load();
         this.dialog.success(this.t().deleted);
       },
-      error: err => this.dialog.failed(err, this.t().deleteFailed)
-    });
+      error: err => this.dialog.failed(err, err.status === 400 ? this.t().employeeHasLeaves : this.t().deleteFailed)    });
   }
 }
