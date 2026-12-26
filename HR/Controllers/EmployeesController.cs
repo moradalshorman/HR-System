@@ -44,7 +44,7 @@ public class EmployeesController(AppDbContext db) : ControllerBase
         await db.SaveChangesAsync();
         return Ok(employee);
     }
-
+    
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {

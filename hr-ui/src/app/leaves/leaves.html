@@ -1,0 +1,42 @@
+<section class="card">
+  <div class="card-header">
+    <h2>{{ t().leaves }}</h2>
+    <button routerLink="/leaves/add">{{ t().addLeave }}</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>#</th>
+        <th>{{ t().employee }}</th>
+        <th>{{ t().leaveType }}</th>
+        <th>{{ t().startDate }}</th>
+        <th>{{ t().endDate }}</th>
+        <th>{{ t().days }}</th>
+        <th>{{ t().reason }}</th>
+        <th>{{ t().status }}</th>
+        <th></th>
+      </tr>
+      @for (l of leaves(); track l.id) {
+        <tr>
+          <td>{{ $index + 1 }}</td>
+          <td>{{ l.employee?.fullName }}</td>
+          <td>{{ t().leaveTypes[l.type] }}</td>
+          <td>{{ l.startDate }}</td>
+          <td>{{ l.endDate }}</td>
+          <td>{{ days(l) }}</td>
+          <td class="reason">{{ l.reason }}</td>
+          <td><span class="badge" [class]="l.status">{{ t().leaveStatuses[l.status] }}</span></td>
+          <td>
+            @if (l.status === 'Pending') {
+              <button (click)="approve(l.id)">{{ t().approve }}</button>
+              <button class="danger" (click)="reject(l.id)">{{ t().reject }}</button>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="9" class="empty">{{ t().noLeaves }}</td></tr>
+      }
+    </table>
+  </div>
+</section>

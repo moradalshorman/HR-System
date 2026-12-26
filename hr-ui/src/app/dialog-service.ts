@@ -14,6 +14,7 @@ export class DialogService {
   // نافذة التأكيد
   message = signal('');                 // فاضي = النافذة مسكرة
   confirmText = signal('');
+  danger = signal(true);                // زر التأكيد أحمر؟
   private answer = (ok: boolean) => {};
 
   // الإشعار بالزاوية
@@ -35,10 +36,11 @@ export class DialogService {
     this.alert(err.status === 0 ? this.t().serverDown : message);
   }
 
-  // سؤال قبل الحذف
-  confirm(message: string, confirmText: string) {
+  // سؤال قبل الحذف أو الموافقة أو الرفض
+  confirm(message: string, confirmText: string, danger = true) {
     this.toast.set(null);
     this.confirmText.set(confirmText);
+    this.danger.set(danger);
     this.message.set(message);
     return new Promise<boolean>(resolve => this.answer = resolve);
   }

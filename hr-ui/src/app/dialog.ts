@@ -28,8 +28,8 @@ import { LanguageService } from './language-service';
         <p id="dialog-message">{{ dialog.message() }}</p>
         <div class="dialog-actions">
           <button class="secondary" (click)="dialog.close(false)">{{ t().cancel }}</button>
-          <button class="danger" (click)="dialog.close(true)">{{ dialog.confirmText() }}</button>
-        </div>
+          <button [class.danger]="dialog.danger()" (click)="dialog.close(true)">{{ dialog.confirmText() }}</button>
+                  </div>
       </dialog>
     }
   `

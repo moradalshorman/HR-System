@@ -1,0 +1,42 @@
+<section class="card">
+  <h2>{{ t().addLeave }}</h2>
+
+  <form (ngSubmit)="submit()">
+    <div class="form-grid">
+      <label class="field">
+        <span>{{ t().employee }}</span>
+        <select name="employeeId" [(ngModel)]="form().employeeId">
+          <option [ngValue]="0">{{ t().chooseEmployee }}</option>
+          @for (e of employees(); track e.id) {
+            <option [ngValue]="e.id">{{ e.fullName }}</option>
+          }
+        </select>
+      </label>
+      <label class="field">
+        <span>{{ t().leaveType }}</span>
+        <select name="type" [(ngModel)]="form().type">
+          <option value="Annual">{{ t().leaveTypes.Annual }}</option>
+          <option value="Sick">{{ t().leaveTypes.Sick }}</option>
+          <option value="Unpaid">{{ t().leaveTypes.Unpaid }}</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>{{ t().startDate }}</span>
+        <input name="startDate" type="date" [(ngModel)]="form().startDate">
+      </label>
+      <label class="field">
+        <span>{{ t().endDate }}</span>
+        <input name="endDate" type="date" [(ngModel)]="form().endDate">
+      </label>
+      <label class="field">
+        <span>{{ t().reason }}</span>
+        <input name="reason" [(ngModel)]="form().reason">
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="submit">{{ t().sendLeave }}</button>
+      <button type="button" class="secondary" routerLink="/leaves">{{ t().cancel }}</button>
+    </div>
+  </form>
+</section>
